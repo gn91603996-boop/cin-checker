@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Validate Indian CIN and LLPIN formats and inspect their encoded details.">
+  <title>CIN Checker | Company Identifier Validator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CIN Checker home">
+      <span class="brand-icon">C</span>
+      <span>CIN Checker</span>
+    </a>
+    <span class="header-label">INDIA · COMPANY TOOLS</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow">COMPANY IDENTIFIER VALIDATOR</span>
+      <h1>Check your company<br class="desktop-break"> identification numbers.</h1>
+      <p class="subtitle">
+        Validate CIN and LLPIN formats and inspect the information
+        encoded in each identifier.
+      </p>
+    </section>
+
+    <section class="checker-card">
+      <div class="card-heading">
+        <div>
+          <h2>Enter identification numbers</h2>
+          <p>Enter one number per line to check multiple entries.</p>
+        </div>
+        <span class="input-icon" aria-hidden="true">↳</span>
+      </div>
+
+      <label for="cin-input">CIN / LLPIN numbers</label>
+      <textarea
+        id="cin-input"
+        rows="6"
+        placeholder="U74900TN2015PTC123456&#10;AAA-1234"
+        spellcheck="false"
+        autocapitalize="characters"
+      ></textarea>
+
+      <div class="input-footer">
+        <span>One identifier per line</span>
+        <button type="button" id="example-button" class="text-button">
+          Load examples
+        </button>
+      </div>
+
+      <button type="button" id="check-button" class="primary-button">
+        Check numbers <span aria-hidden="true">→</span>
+      </button>
+
+      <p class="privacy-note">
+        <span aria-hidden="true">ⓘ</span>
+        Format validation only. Official company records are not verified.
+      </p>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-heading">
+      <h2 id="results-heading">Validation results</h2>
+      <div id="results" aria-live="polite" aria-atomic="false"></div>
+    </section>
+
+    <section class="info-grid">
+      <article class="info-card">
+        <span class="info-number">01</span>
+        <h3>CIN validation</h3>
+        <p>Checks the 21-character structure and selected encoded fields.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-number">02</span>
+        <h3>LLPIN validation</h3>
+        <p>Checks the basic identifier pattern for limited liability partnerships.</p>
+      </article>
+      <article class="info-card">
+        <span class="info-number">03</span>
+        <h3>Readable results</h3>
+        <p>Displays decoded fields and explains why an entry fails validation.</p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <p>CIN Checker · Built for easier company identifier format checks.</p>
+      <p>Not affiliated with or endorsed by the Ministry of Corporate Affairs.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const exampleButton = document.getElementById("example-button");
+    const cinInput = document.getElementById("cin-input");
+
+    exampleButton.addEventListener("click", function () {
+      cinInput.value = [
+        "U74900TN2015PTC123456",
+        "U74900TN2015XYZ123456",
+        "INVALID123",
+        "U74900ZZ2015PTC123456"
+      ].join("\\n");
+
+      cinInput.focus();
+    });
+  </script>
+</body>
+</html>
